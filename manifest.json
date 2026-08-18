@@ -1,0 +1,15 @@
+{
+  "short_name": "Ameer Hamza",
+  "name": "Ameer Hamza — AI Engineer Portfolio",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0a0e1a",
+  "background_color": "#0a0e1a"
+}
