@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.3e6390ac.css",
-    "main.js": "/static/js/main.c4b3485c.js",
+    "main.js": "/static/js/main.4652c35d.js",
     "static/css/64.4996a39c.chunk.css": "/static/css/64.4996a39c.chunk.css",
     "static/js/64.0118340e.chunk.js": "/static/js/64.0118340e.chunk.js",
     "static/css/769.c578ae83.chunk.css": "/static/css/769.c578ae83.chunk.css",
@@ -15,6 +15,7 @@
     "static/media/Supplier & Product Sourcing Agent.png": "/static/media/Supplier & Product Sourcing Agent.7a867a8e50e1bcba77dd.png",
     "static/media/Droplet Lab - Claude-First Automation System (1).png": "/static/media/Droplet Lab - Claude-First Automation System (1).4cd743bda70fe23a51f8.png",
     "static/media/Smart Hotel Management System.png": "/static/media/Smart Hotel Management System.04ea7211816f91ad84a9.png",
+    "static/media/tavlidiamonds.png": "/static/media/tavlidiamonds.64cb19ef68d93613edc8.png",
     "static/media/Decoding Leadership - LLM Political Speech Analysis.png": "/static/media/Decoding Leadership - LLM Political Speech Analysis.063b2d1e0ce858bcc5bf.png",
     "static/media/vyncLogo.png": "/static/media/vyncLogo.b5d5bbfa8fd2e8e91a57.png",
     "static/media/Highway-RL - Autonomous Driving with Deep RL.png": "/static/media/Highway-RL - Autonomous Driving with Deep RL.dcf3da78d8bc7616fd19.png",
@@ -24,7 +25,7 @@
     "static/media/skill.svg": "/static/media/skill.35a147662ab0a1d15e579690446e0258.svg",
     "index.html": "/index.html",
     "main.3e6390ac.css.map": "/static/css/main.3e6390ac.css.map",
-    "main.c4b3485c.js.map": "/static/js/main.c4b3485c.js.map",
+    "main.4652c35d.js.map": "/static/js/main.4652c35d.js.map",
     "64.4996a39c.chunk.css.map": "/static/css/64.4996a39c.chunk.css.map",
     "64.0118340e.chunk.js.map": "/static/js/64.0118340e.chunk.js.map",
     "769.c578ae83.chunk.css.map": "/static/css/769.c578ae83.chunk.css.map",
@@ -32,6 +33,6 @@
   },
   "entrypoints": [
     "static/css/main.3e6390ac.css",
-    "static/js/main.c4b3485c.js"
+    "static/js/main.4652c35d.js"
   ]
 }
