@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { X, MessageSquare, Send, Sparkles, Bot, Smile } from "lucide-react";
+import { X, MessageSquare, Send, Sparkles, Bot } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Small helper to render simple markdown-like text coming from the agent.
@@ -284,13 +284,17 @@ export default function Chatbot() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.08 }}
             onClick={() => setOpen(true)}
-            className="fixed bottom-4 right-4 md:bottom-5 md:right-5 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-2xl hover:from-blue-600 hover:to-blue-800 focus:outline-none focus:ring-4 ring-blue-500/30 cursor-none"
+            aria-label="Open AI chat assistant"
+            aria-expanded={false}
+            aria-haspopup="dialog"
+            className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-teal-400 text-white shadow-glow-md hover:shadow-glow-lg focus:outline-none focus:ring-4 ring-blue-500/30 cursor-none transition-all duration-300"
           >
             {/* animated outer ring */}
             <span
-              className="absolute inset-0 rounded-full ring-2 ring-blue-500/20 animate-pulse-slow"
-              aria-hidden
+              className="absolute inset-0 rounded-full ring-2 ring-blue-400/40 animate-pulse-glow"
+              aria-hidden="true"
             />
             {/* Animated teaser tooltip */}
             {showText && (
@@ -306,9 +310,10 @@ export default function Chatbot() {
                   stiffness: 200,
                   damping: 15,
                 }}
-                className="absolute -top-14 right-0 hidden md:block"
+                className="absolute -top-14 right-0 hidden md:block pointer-events-none"
+                aria-hidden="true"
               >
-                <div className="relative bg-gradient-to-br from-gray-900/95 via-blue-900/20 to-gray-900/95 border border-blue-500/30 rounded-xl px-3 py-2 shadow-2xl backdrop-blur-md">
+                <div className="relative glass-card border border-blue-500/40 rounded-2xl px-3.5 py-2 shadow-2xl backdrop-blur-xl">
                   {/* Content */}
                   <div className="relative flex items-center gap-2">
                     <motion.div
@@ -321,22 +326,21 @@ export default function Chatbot() {
                         repeat: Infinity,
                         repeatDelay: 1,
                       }}
-                      className="flex-shrink-0 w-5 h-5 rounded-full bg-gray-50 flex items-center justify-center shadow-lg"
+                      className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center shadow-inner"
                     >
-                      {/* <Sparkles className="w-3.5 h-3.5 text-white" /> */}
-                      <span className="text-lg">😊</span>
+                      <span className="text-sm">✨</span>
                     </motion.div>
-                    <p className="text-xs font-semibold bg-clip-text text-gray-300 bg-gradient-to-r from-blue-400 to-purple-400 whitespace-nowrap">
+                    <p className="text-xs font-semibold text-gradient whitespace-nowrap">
                       Know more about me
                     </p>
                   </div>
 
                   {/* Arrow pointing to button */}
-                  <div className="absolute -bottom-1.5 right-5 w-3 h-3 bg-gray-900 border-r border-b border-blue-500/30 transform rotate-45" />
+                  <div className="absolute -bottom-1.5 right-5 w-3 h-3 bg-gray-950 border-r border-b border-blue-500/40 transform rotate-45" />
                 </div>
               </motion.div>
             )}
-            <MessageSquare className="w-6 h-6 z-10 hover:scale-115 ease-in-out transition-transform cursor-none" />
+            <MessageSquare className="w-6 h-6 z-10 transition-transform duration-300" aria-hidden="true" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -345,23 +349,26 @@ export default function Chatbot() {
       <AnimatePresence>
         {open && (
           <motion.div
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="chatbot-title"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed bottom-5 left-0 right-0 md:left-auto md:right-5 mx-auto md:mx-0 z-50 w-[95vw] md:w-[400px] max-w-[95vw] h-[70vh] md:h-[600px] bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="fixed bottom-3 sm:bottom-5 left-2 sm:left-4 right-2 sm:right-4 md:left-auto md:right-6 mx-auto md:mx-0 z-50 w-[calc(100vw-1rem)] sm:w-[380px] md:w-[420px] max-w-[calc(100vw-1rem)] md:max-w-[420px] h-[75vh] md:h-[620px] max-h-[85vh] bg-gray-950/90 backdrop-blur-2xl border border-white/15 rounded-2xl sm:rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.7)] overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-4 bg-gray-900 border-b border-gray-800">
+            <div className="flex items-center justify-between px-5 py-4 bg-gray-900/70 backdrop-blur-md border-b border-white/10">
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-gray-900 rounded-full"></span>
-                  <div className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center border border-gray-700">
-                    <Bot className="w-5 h-5 text-blue-400" />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-gray-950 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.8)]" aria-hidden="true"></span>
+                  <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                    <Bot className="w-5 h-5" aria-hidden="true" />
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Chat with Aashish (AI)</h3>
+                  <h3 id="chatbot-title" className="text-sm font-bold font-grotesk text-white">Chat with Ameer (AI)</h3>
                   <p className="text-[11px] text-gray-400 font-medium">
                     Online & Ready
                   </p>
@@ -371,9 +378,10 @@ export default function Chatbot() {
                 whileHover={{ scale: 1.1, rotate: 90 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setOpen(false)}
-                className="text-gray-400 hover:text-white p-2 rounded-full hover:bg-gray-800 transition-colors"
+                aria-label="Close AI chat assistant"
+                className="text-gray-400 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </motion.button>
             </div>
 
@@ -381,7 +389,11 @@ export default function Chatbot() {
             <div
               ref={listRef}
               data-lenis-prevent
-              className="flex-1 overflow-y-auto px-4 py-4 space-y-4 custom-scrollbar"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions"
+              aria-label="Chat messages"
+              className="flex-1 overflow-y-auto px-4 py-4 space-y-4 custom-scrollbar bg-gray-950/40"
             >
               {messages.length === 0 && (
                 <motion.div
@@ -390,17 +402,15 @@ export default function Chatbot() {
                   transition={{ delay: 0.2 }}
                   className="h-full flex flex-col items-center justify-center text-center space-y-4"
                 >
-                  <div className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center mb-2 border border-gray-700">
-                    {/* <Smile className="w-8 h-8 text-blue-400" /> */}
-                    <span className="text-2xl">😁</span>
+                  <div className="w-14 h-14 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-2 shadow-inner" aria-hidden="true">
+                    <Sparkles className="w-6 h-6 text-blue-400 animate-pulse" />
                   </div>
                   <div>
-                    <p className="text-lg font-semibold text-white">
+                    <p className="text-lg font-bold font-grotesk text-white">
                       Hello there!
                     </p>
-                    <p className="text-sm text-gray-400 max-w-[200px] mx-auto mt-1">
-                      I'm here to help you explore my portfolio. Ask me
-                      anything!
+                    <p className="text-sm text-gray-400 max-w-[220px] mx-auto mt-1 leading-relaxed">
+                      I'm here to help you explore my projects, background, and skills. Ask me anything!
                     </p>
                   </div>
                 </motion.div>
@@ -421,19 +431,14 @@ export default function Chatbot() {
                     <motion.div
                       whileHover={
                         m.from === "user"
-                          ? { scale: 1.03 }
-                          : undefined
-                      }
-                      whileTap={
-                        m.from === "user"
-                          ? { scale: 0.98 }
+                          ? { scale: 1.02 }
                           : undefined
                       }
                       transition={{ type: "spring", stiffness: 300 }}
-                      className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm shadow-sm ${
+                      className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm shadow-sm break-words ${
                         m.from === "user"
-                          ? "bg-gradient-to-br from-blue-600 to-blue-500 text-white rounded-br-sm"
-                          : "bg-gray-800 text-gray-200 rounded-bl-sm border border-gray-700"
+                          ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-br-sm shadow-glow-sm"
+                          : "glass-card text-gray-200 rounded-bl-sm border border-white/10"
                       }`}
                     >
                       {m.from === "bot" ? (
@@ -453,9 +458,11 @@ export default function Chatbot() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   className="flex justify-start"
+                  role="status"
+                  aria-label="AI is typing"
                 >
-                  <div className="bg-gray-800 border border-gray-700 px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm">
-                    <div className="flex gap-1.5">
+                  <div className="glass-card border border-white/10 px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm">
+                    <div className="flex gap-1.5" aria-hidden="true">
                       <motion.div
                         animate={{ y: [0, -5, 0] }}
                         transition={{
@@ -472,7 +479,7 @@ export default function Chatbot() {
                           repeat: Infinity,
                           delay: 0.2,
                         }}
-                        className="w-1.5 h-1.5 bg-blue-400 rounded-full"
+                        className="w-1.5 h-1.5 bg-cyan-400 rounded-full"
                       />
                       <motion.div
                         animate={{ y: [0, -5, 0] }}
@@ -481,7 +488,7 @@ export default function Chatbot() {
                           repeat: Infinity,
                           delay: 0.4,
                         }}
-                        className="w-1.5 h-1.5 bg-blue-400 rounded-full"
+                        className="w-1.5 h-1.5 bg-indigo-400 rounded-full"
                       />
                     </div>
                   </div>
@@ -490,15 +497,16 @@ export default function Chatbot() {
             </div>
 
             {/* Input area */}
-            <div className="p-4 border-t border-gray-800 bg-gray-900">
-              <div className="flex gap-3 items-center bg-gray-800 border border-gray-700 rounded-full px-4 py-2 focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:border-blue-500/50 transition-all duration-300">
+            <div className="p-4 border-t border-white/10 bg-gray-900/60 backdrop-blur-md">
+              <div className="flex gap-3 items-center bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-full px-4 py-2 focus-within:ring-2 focus-within:ring-blue-500/30 focus-within:border-blue-400/60 transition-all duration-300">
                 <input
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={onKeyDown}
-                  placeholder="Type a message..."
+                  placeholder="Ask a question..."
                   disabled={isTyping}
+                  aria-label="Type your message to the AI assistant"
                   className="flex-1 bg-transparent text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none disabled:opacity-50"
                 />
                 <motion.button
@@ -506,9 +514,10 @@ export default function Chatbot() {
                   whileTap={{ scale: 0.9 }}
                   onClick={sendMessage}
                   disabled={!input.trim() || isTyping}
-                  className="p-2 rounded-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 text-white transition-colors flex items-center justify-center shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  aria-label="Send message to AI assistant"
+                  className="p-2.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-600 disabled:bg-gray-800 disabled:from-transparent text-white transition-all flex items-center justify-center shadow-glow-sm disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
                 </motion.button>
               </div>
             </div>

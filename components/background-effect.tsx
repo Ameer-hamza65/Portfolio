@@ -62,7 +62,12 @@ export default function BackgroundEffect() {
         this.size = Math.random() * (isMobile ? 1.5 : 2) + 0.5;
         this.speedX = (Math.random() - 0.5) * (isMobile ? 0.2 : 0.3);
         this.speedY = (Math.random() - 0.5) * (isMobile ? 0.2 : 0.3);
-        this.color = `rgba(59, 130, 246, ${Math.random() * 0.3 + 0.1})`;
+        const colors = [
+          `rgba(59, 130, 246, ${Math.random() * 0.35 + 0.15})`, // Blue
+          `rgba(20, 184, 166, ${Math.random() * 0.3 + 0.1})`,  // Cyan
+          `rgba(139, 92, 246, ${Math.random() * 0.25 + 0.1})`, // Violet
+        ];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
       }
 
       update() {
@@ -86,9 +91,7 @@ export default function BackgroundEffect() {
 
     const initParticles = () => {
       particles = [];
-      const particleCount = isMobile
-        ? Math.min(50, Math.floor((window.innerWidth || 1000) / 30))
-        : Math.min(100, Math.floor((window.innerWidth || 1000) / 20));
+      const particleCount = isMobile ? 15 : 35;
 
       for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle(canvas));
@@ -96,7 +99,7 @@ export default function BackgroundEffect() {
     };
 
     const connectParticles = () => {
-      const maxDistance = isMobile ? 80 : 100;
+      const maxDistance = isMobile ? 80 : 110;
 
       for (let i = 0; i < particles.length; i++) {
         for (let j = i; j < particles.length; j++) {
@@ -108,7 +111,7 @@ export default function BackgroundEffect() {
             const opacity = 1 - distance / maxDistance;
             ctx.beginPath();
             ctx.strokeStyle = `rgba(59, 130, 246, ${
-              opacity * (isMobile ? 0.1 : 0.15)
+              opacity * (isMobile ? 0.12 : 0.18)
             })`;
             ctx.lineWidth = isMobile ? 0.3 : 0.5;
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -149,6 +152,7 @@ export default function BackgroundEffect() {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="fixed top-0 left-0 w-full h-full -z-10 bg-gray-950"
       style={{
         position: "fixed",

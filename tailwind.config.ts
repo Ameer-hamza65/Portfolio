@@ -62,6 +62,15 @@ const config: Config = {
         sans: ["var(--font-inter)"],
         grotesk: ["var(--font-space-grotesk)"],
       },
+      boxShadow: {
+        "glow-sm": "0 0 15px -3px rgba(59, 130, 246, 0.3)",
+        "glow-md": "0 0 25px -4px rgba(59, 130, 246, 0.4)",
+        "glow-lg": "0 0 35px -5px rgba(59, 130, 246, 0.5)",
+        "glow-cyan": "0 0 25px -4px rgba(20, 184, 166, 0.4)",
+        "glow-purple": "0 0 25px -4px rgba(168, 85, 247, 0.4)",
+        "glow-amber": "0 0 25px -4px rgba(245, 158, 11, 0.4)",
+        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -71,10 +80,35 @@ const config: Config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        shimmer: {
+          "100%": { transform: "translateX(100%)" },
+        },
+        "pulse-glow": {
+          "0%, 100%": { opacity: "1", transform: "scale(1)" },
+          "50%": { opacity: "0.7", transform: "scale(1.02)" },
+        },
+        "gradient-shift": {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        marquee: "marquee 25s linear infinite",
+        float: "float 6s ease-in-out infinite",
+        "float-slow": "float 8s ease-in-out infinite",
+        shimmer: "shimmer 2s infinite",
+        "pulse-glow": "pulse-glow 4s ease-in-out infinite",
+        "gradient-shift": "gradient-shift 8s ease infinite",
       },
     },
   },

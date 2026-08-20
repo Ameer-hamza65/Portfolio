@@ -4,7 +4,12 @@ import { motion } from "framer-motion"
 
 export default function LoadingScreen() {
   return (
-    <div className="fixed inset-0 bg-gray-950/90 backdrop-blur-sm flex items-center justify-center z-50">
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading page content"
+      className="fixed inset-0 bg-gray-950/90 backdrop-blur-sm flex items-center justify-center z-50"
+    >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

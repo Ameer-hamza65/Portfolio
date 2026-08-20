@@ -19,7 +19,7 @@ export const HoverEffect = ({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  py-10",
+        "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 py-6 sm:py-10",
         className
       )}
     >
@@ -34,7 +34,7 @@ export const HoverEffect = ({
           <AnimatePresence>
             {hoveredIndex === idx && (
               <motion.span
-                className="absolute inset-0 h-full w-full bg-neutral-200 dark:bg-slate-800/[0.8] block  rounded-3xl"
+                className="absolute inset-0 h-full w-full bg-gradient-to-r from-blue-600/20 via-indigo-500/15 to-teal-500/20 border border-blue-400/30 block rounded-3xl backdrop-blur-md shadow-glow-sm"
                 layoutId="hoverBackground"
                 initial={{ opacity: 0 }}
                 animate={{
@@ -48,7 +48,7 @@ export const HoverEffect = ({
               />
             )}
           </AnimatePresence>
-          <Card>
+          <Card className="glass-card">
             <CardTitle>{item.title}</CardTitle>
             <CardDescription>{item.description}</CardDescription>
           </Card>
@@ -165,7 +165,7 @@ export const HoverEffectNav = ({
     >
       {hoverRect && (
         <motion.span
-          className="pointer-events-none absolute rounded-full bg-neutral-200 dark:bg-slate-800/[0.8]"
+          className="pointer-events-none absolute rounded-full bg-gradient-to-r from-blue-600/30 via-indigo-500/20 to-teal-500/30 border border-blue-400/30 shadow-glow-sm backdrop-blur-md"
           animate={{
             left: hoverRect.left,
             top: hoverRect.top,
@@ -175,9 +175,9 @@ export const HoverEffectNav = ({
           }}
           transition={{
             type: "spring",
-            stiffness: 220,
-            damping: 30,
-            mass: 1,
+            stiffness: 250,
+            damping: 25,
+            mass: 0.8,
           }}
         />
       )}
@@ -185,6 +185,7 @@ export const HoverEffectNav = ({
         <button
           key={item.id}
           type="button"
+          aria-label={`Scroll to ${item.label} section`}
           ref={(el) => {
             buttonRefs.current[idx] = el;
           }}

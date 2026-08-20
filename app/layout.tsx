@@ -28,33 +28,32 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const siteUrl = getSiteUrl();
-const seoTitle = "Aashish Jaini | AI, Web, and Cloud Engineer";
+const seoTitle = "Ameer Hamza | AI, Web, and Cloud Engineer";
 const seoDescription =
-  "Aashish Jaini portfolio showcasing AI engineering, full-stack web development, backend APIs, cloud deployment, and production-ready projects.";
+  "Ameer Hamza portfolio showcasing AI engineering, full-stack web development, backend APIs, cloud deployment, and production-ready projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: seoTitle,
-    template: "%s | Aashish Jaini",
+    template: "%s | Ameer Hamza",
   },
   description: seoDescription,
-  applicationName: "Aashish Jaini Portfolio",
-  creator: "Aashish Jaini",
-  publisher: "Aashish Jaini",
-  authors: [{ name: "Aashish Jaini", url: siteUrl }],
+  applicationName: "Ameer Hamza Portfolio",
+  creator: "Ameer Hamza",
+  publisher: "Ameer Hamza",
+  authors: [{ name: "Ameer Hamza", url: siteUrl }],
   keywords: [
-    "Aashish",
-    "Aashish Jaini",
-    "Jaini",
-    "Jaini Aashish",
-    "Aashish17405",
-    "Aashish developer",
-    "Aashish Jaini portfolio",
+    "Ameer",
+    "Ameer Hamza",
+    "Hamza",
+    "Hamza Ameer",
+    "Ameer developer",
+    "Ameer Hamza portfolio",
     "AI engineer",
     "full stack developer",
     "cloud engineer",
-    "Aashish Jaini projects",
+    "Ameer Hamza projects",
   ],
   alternates: {
     canonical: "/",
@@ -74,23 +73,23 @@ export const metadata: Metadata = {
     title: seoTitle,
     description: seoDescription,
     url: siteUrl,
-    siteName: "Aashish Jaini Portfolio",
+    siteName: "Ameer Hamza Portfolio",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "/profile.jpg",
+        url: "/ameerHamzaPhoto.png",
         width: 1200,
         height: 630,
-        alt: "Aashish Jaini Portfolio",
+        alt: "Ameer Hamza Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aashish Jaini | AI, Web, and Cloud Engineer",
+    title: "Ameer Hamza | AI, Web, and Cloud Engineer",
     description: seoDescription,
-    images: ["/profile.jpg"],
+    images: ["/ameerHamzaPhoto.png"],
   },
   generator: "v0.dev",
   icons: {
@@ -108,13 +107,13 @@ export default function RootLayout({
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Aashish Jaini Portfolio",
+    name: "Ameer Hamza Portfolio",
     url: siteUrl,
     inLanguage: "en-US",
     description: seoDescription,
     publisher: {
       "@type": "Person",
-      name: "Aashish Jaini",
+      name: "Ameer Hamza",
       url: siteUrl,
     },
   };
@@ -122,24 +121,23 @@ export default function RootLayout({
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Aashish Jaini",
-    alternateName: ["Jaini Aashish", "Aashish17405"],
+    name: "Ameer Hamza",
+    alternateName: ["Hamza Ameer"],
     description: seoDescription,
     url: siteUrl,
-    image: `${siteUrl}/profile.jpg`,
+    image: `${siteUrl}/ameerHamzaPhoto.png`,
     jobTitle: "AI, Web, and Cloud Engineer",
-    email: "mailto:aashish17405@gmail.com",
+    email: "mailto:ameerhmza547@gmail.com",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Hyderabad",
-      addressRegion: "Telangana",
-      addressCountry: "IN",
+      addressLocality: "Islamabad",
+      addressCountry: "PK",
     },
     mainEntityOfPage: siteUrl,
     alumniOf: [
       {
         "@type": "CollegeOrUniversity",
-        name: "Keshav Memorial Institute Of Technology",
+        name: "University of Engineering & Technology, Taxila",
       },
     ],
     knowsAbout: [
@@ -156,9 +154,9 @@ export default function RootLayout({
       "AWS",
     ],
     sameAs: [
-      "https://github.com/Aashish17405",
-      "https://www.linkedin.com/in/jaini-aashish-62a202290/",
-      "https://leetcode.com/u/aashish17405/",
+      "https://github.com/ameerhamza",
+      "https://www.linkedin.com/in/ameer-hamza/",
+      "https://leetcode.com/u/ameer-hamza/",
     ],
   };
 

@@ -57,9 +57,9 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 opacity-100 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 opacity-100 ${
           isScrolled
-            ? "bg-gray-900/80 backdrop-blur-md py-3"
+            ? "bg-gray-950/75 backdrop-blur-xl py-3 border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.4)]"
             : "bg-transparent py-5"
         }`}
       >
@@ -69,10 +69,11 @@ export default function Header() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-xl font-bold text-gradient"
+            className="text-xl sm:text-2xl font-bold font-grotesk tracking-tight text-gradient hover:scale-[1.02] transition-transform"
+            aria-label="Ameer Hamza - Scroll to top of page"
             onClick={() => scrollToSection("intro")}
           >
-            Aashish Jaini
+            Ameer Hamza
           </motion.button>
 
           {/* Desktop Navigation */}
@@ -81,11 +82,12 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="hidden md:block"
+            aria-label="Main Navigation"
           >
             <HoverEffectNav
               items={menuItems}
               onItemClick={scrollToSection}
-              className="border border-white/10 bg-gray-900/40 backdrop-blur-md"
+              className="border border-white/10 bg-gray-900/50 backdrop-blur-xl shadow-glass"
             />
           </motion.nav>
 
@@ -99,13 +101,16 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-300 hover:text-white"
+              className="text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-colors"
             >
               {isMenuOpen ? (
-                <X className="h-6 w-6" />
+                <X className="h-6 w-6" aria-hidden="true" />
               ) : (
-                <Menu className="h-6 w-6" />
+                <Menu className="h-6 w-6" aria-hidden="true" />
               )}
             </Button>
           </motion.div>
@@ -119,9 +124,13 @@ export default function Header() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-16 left-0 right-0 bg-gray-900/95 backdrop-blur-md z-40 md:hidden py-4 border-b border-gray-800"
+          className="fixed top-16 left-0 right-0 bg-gray-950/95 backdrop-blur-2xl z-40 md:hidden py-5 border-b border-white/10 shadow-2xl"
         >
-          <nav className="container mx-auto px-4 flex flex-col space-y-2">
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile Navigation"
+            className="container mx-auto px-4 flex flex-col space-y-2"
+          >
             {menuItems.map((item, index) => (
               <motion.div
                 key={item.id}
@@ -131,7 +140,8 @@ export default function Header() {
               >
                 <Button
                   variant="ghost"
-                  className="w-full justify-start text-gray-300 hover:text-white hover:bg-blue-500/10"
+                  className="w-full justify-start text-gray-300 hover:text-white hover:bg-blue-500/15 font-medium rounded-xl text-base py-3 transition-colors"
+                  aria-label={`Scroll to ${item.label} section`}
                   onClick={() => scrollToSection(item.id)}
                 >
                   {item.label}

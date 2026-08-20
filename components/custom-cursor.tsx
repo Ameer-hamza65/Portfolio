@@ -19,22 +19,24 @@ const CustomCursor = () => {
 
   useGSAP((context, contextSafe) => {
     if (window.innerWidth < 768) return;
+    if (!svgRef.current) return;
+
+    // Use quickTo for buttery smooth 60/144fps tracking without tween queueing lag
+    const xTo = gsap.quickTo(svgRef.current, "x", { duration: 0.15, ease: "power3.out" });
+    const yTo = gsap.quickTo(svgRef.current, "y", { duration: 0.15, ease: "power3.out" });
 
     const handleMouseMove = contextSafe?.((e: MouseEvent) => {
       if (!svgRef.current) return;
 
-      const { clientX, clientY } = e;
-
-      gsap.to(svgRef.current, {
-        x: clientX,
-        y: clientY,
-        ease: "power2.out", // smooth ease but instant feel
-        duration: 0.05, // very short duration = no visible lag
-        opacity: 1,
-      });
+      xTo(e.clientX);
+      yTo(e.clientY);
+      
+      if (svgRef.current.style.opacity !== "1") {
+        svgRef.current.style.opacity = "1";
+      }
     }) as any;
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     // Hover effects
     const hoverables = document.querySelectorAll("a, button, .hoverable");
@@ -50,7 +52,7 @@ const CustomCursor = () => {
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
     };
-  });
+  }, { dependencies: [mounted, isGlobalCursorVisible] });
 
   if (!mounted) return null;
   if (!isGlobalCursorVisible) {
@@ -62,6 +64,7 @@ const CustomCursor = () => {
       width="27"
       height="30"
       viewBox="0 0 27 30"
+      aria-hidden="true"
       className="hidden md:block fixed top-0 left-0 opacity-0 z-[100] pointer-events-none -translate-x-1/2 -translate-y-1/2"
       fill="none"
       id="cursor"

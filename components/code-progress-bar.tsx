@@ -190,32 +190,39 @@ export default function CodeProgressBar() {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : -20 }}
       transition={{ duration: 0.3 }}
-      className="fixed top-0 left-0 right-0 z-[60] px-2 sm:px-4 py-2 bg-gray-900/90 backdrop-blur-sm border-b border-gray-800"
+      className="fixed top-0 left-0 right-0 z-[60] px-2 sm:px-4 py-2.5 bg-gray-950/80 backdrop-blur-xl border-b border-white/10 shadow-glass"
     >
       <div className="max-w-6xl mx-auto relative">
         <div className="flex items-center gap-2 sm:gap-4 font-mono text-xs sm:text-sm">
           {/* Terminal indicator - hidden on mobile */}
           <div className="hidden sm:flex items-center flex-shrink-0">
-            <span className="text-green-400 mr-1">➜</span>
-            <span className="text-yellow-400">{progressPercent}%</span>
+            <span className="text-teal-400 mr-1.5 font-bold">➜</span>
+            <span className="text-blue-400 font-bold">{progressPercent}%</span>
           </div>
 
           {/* Progress bar - takes remaining space */}
-          <div className="flex-1 bg-gray-800 rounded-md h-5 sm:h-6 overflow-hidden relative border border-gray-700">
+          <div
+            role="progressbar"
+            aria-valuenow={progressPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Reading progress"
+            className="flex-1 bg-white/[0.04] backdrop-blur-md rounded-xl h-6 overflow-hidden relative border border-white/10 shadow-inner"
+          >
             <div
-              className="h-full bg-gradient-to-r from-blue-600 to-blue-400 transition-all duration-150 ease-out"
+              className="h-full bg-gradient-to-r from-blue-600 via-indigo-500 to-teal-400 transition-all duration-150 ease-out shadow-glow-sm"
               style={{ width: `${progressPercent}%` }}
             >
-              <div className="absolute top-0 left-0 w-full h-full flex items-center px-1 sm:px-2 text-xs">
-                <code className="text-black font-bold whitespace-nowrap overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-full flex items-center px-2 text-xs">
+                <code className="text-white font-bold whitespace-nowrap overflow-hidden drop-shadow-sm">
                   {generateCodeContent()}
                 </code>
               </div>
             </div>
 
             {/* Remaining percentage - responsive text */}
-            <div className="absolute top-0 right-1 sm:right-2 h-full flex items-center">
-              <code className="text-white text-xs">
+            <div className="absolute top-0 right-2 h-full flex items-center">
+              <code className="text-gray-300 text-xs font-semibold">
                 <span className="hidden md:block">
                   {progressPercent < 100
                     ? `${100 - progressPercent}% remaining`
@@ -232,11 +239,14 @@ export default function CodeProgressBar() {
           <div className="relative flex-shrink-0" data-dropdown>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex items-center justify-center bg-gray-800 hover:bg-gray-700 text-white rounded-md p-1 sm:p-1.5 transition-colors touch-manipulation"
-              aria-label="Navigation menu"
+              className="flex items-center justify-center bg-white/[0.04] hover:bg-white/10 border border-white/10 text-white rounded-xl p-1.5 transition-all touch-manipulation hover:scale-105"
+              aria-label="Jump to section"
+              aria-expanded={isMenuOpen}
+              aria-haspopup="menu"
             >
               <ChevronDown
                 size={14}
+                aria-hidden="true"
                 className={`sm:w-4 sm:h-4 transition-transform duration-200 ${
                   isMenuOpen ? "rotate-180" : ""
                 }`}
@@ -244,21 +254,27 @@ export default function CodeProgressBar() {
             </button>
 
             {isMenuOpen && (
-              <div className="absolute right-0 mt-2 w-36 sm:w-40 bg-gray-800 border border-gray-700 rounded-md shadow-lg z-50 max-h-80 overflow-y-auto">
-                <div className="py-1">
+              <div
+                role="menu"
+                aria-label="Page sections"
+                className="absolute right-0 mt-2 w-40 sm:w-48 glass-panel border border-white/10 rounded-2xl shadow-2xl z-50 max-h-80 overflow-y-auto p-1.5"
+              >
+                <div className="space-y-0.5">
                   {sections.map((section) => (
                     <button
                       key={section.id}
+                      role="menuitem"
+                      aria-label={`Jump to ${section.name} section`}
                       onClick={() => scrollToSection(section.id)}
-                      className={`block w-full text-left px-3 sm:px-4 py-1 sm:py-2 text-sm transition-colors touch-manipulation ${
+                      className={`block w-full text-left px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all touch-manipulation ${
                         currentSection === section.id
-                          ? "bg-blue-600 text-white"
-                          : "text-gray-300 hover:bg-gray-700 active:bg-gray-600"
+                          ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-glow-sm"
+                          : "text-gray-300 hover:bg-white/10 hover:text-white active:bg-white/15"
                       }`}
                     >
-                      <span className="">{section.name}</span>
+                      <span>{section.name}</span>
                       {currentSection === section.id && (
-                        <span className="float-right text-xs opacity-75">
+                        <span className="float-right text-xs opacity-90" aria-hidden="true">
                           •
                         </span>
                       )}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 const IntroAnimation = ({
   onAnimationComplete,
@@ -56,6 +56,7 @@ const IntroAnimation = ({
   return (
     // 3. MODIFIED: Added `isReady` to the class list
     <div
+      aria-hidden="true"
       className={`intro-container ${isReady ? "ready" : ""} ${
         startGlitch ? "fading-out" : ""
       }`}
@@ -109,10 +110,11 @@ const IntroAnimation = ({
           color: white;
           font-family: "Space Mono", monospace;
           font-weight: 800;
-          font-size: clamp(2rem, 8vw, 6rem);
-          letter-spacing: 0.1em;
+          font-size: clamp(1.25rem, 5.5vw, 3.5rem);
+          letter-spacing: 0.05em;
           text-align: center;
-          padding: 2rem;
+          padding: 1.25rem;
+          max-width: 92vw;
         }
 
         .words-container {

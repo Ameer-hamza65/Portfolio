@@ -4,7 +4,6 @@ import type React from "react";
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,6 +19,7 @@ import {
 } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 import TextScrambleLoop from "./ui/text-scramble-effect";
+import { portfolioProfile } from "@/lib/portfolio-data";
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -98,8 +98,8 @@ export default function ContactSection() {
     {
       icon: <Mail className="h-5 w-5" />,
       title: "Email",
-      value: "aashish17405@gmail.com",
-      link: "mailto:aashish17405@gmail.com",
+      value: portfolioProfile.email,
+      link: `mailto:${portfolioProfile.email}`,
     },
     {
       icon: <Phone className="h-5 w-5" />,
@@ -116,20 +116,21 @@ export default function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="relative py-0 bg-gray-950">
+    <section id="contact" aria-labelledby="contact-heading" className="relative py-24 bg-gray-950">
       <div className="section-container">
         <motion.h2
+          id="contact-heading"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="section-title text-gradient"
+          className="section-title text-gradient font-grotesk mb-14"
         >
           <TextScrambleLoop text="Say Hi, Don't Be Shy" />
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          <div className="md:col-span-1 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-start">
+          <div className="md:col-span-1 space-y-4 sm:space-y-6" role="region" aria-label="Contact information and social links">
             {contactInfo.map((info, index) => (
               <motion.div
                 key={index}
@@ -137,23 +138,25 @@ export default function ContactSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -4, scale: 1.02 }}
               >
-                <Card className="bg-gray-800/50 border-gray-700 hover:border-blue-500/50 transition-colors card-hover">
-                  <CardContent className="p-4 flex items-center">
-                    <div className="p-3 rounded-full bg-blue-500/10 text-blue-400 mr-4">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-medium">{info.title}</h3>
-                      <a
-                        href={info.link}
-                        className="text-sm text-gray-400 hover:text-blue-400 transition-colors break-all"
-                      >
-                        {info.value}
-                      </a>
-                    </div>
-                  </CardContent>
-                </Card>
+                <div className="glass-card rounded-2xl p-4 sm:p-5 flex items-center border border-white/10 hover:border-blue-400/50 hover:shadow-glow-sm transition-all duration-300">
+                  <div className="p-3 rounded-xl bg-blue-500/10 text-blue-400 mr-4 border border-blue-500/20 shadow-inner flex-shrink-0" aria-hidden="true">
+                    {info.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-white text-sm sm:text-base font-grotesk">{info.title}</h3>
+                    <a
+                      href={info.link}
+                      aria-label={`Contact via ${info.title}: ${info.value}`}
+                      target={info.link.startsWith("http") ? "_blank" : undefined}
+                      rel={info.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="text-xs sm:text-sm text-gray-400 hover:text-blue-400 transition-colors break-all font-medium block mt-0.5"
+                    >
+                      {info.value}
+                    </a>
+                  </div>
+                </div>
               </motion.div>
             ))}
 
@@ -162,39 +165,42 @@ export default function ContactSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-8"
+              className="pt-6"
             >
-              <h3 className="font-bold text-xl mb-4">Connect With Me</h3>
-              <div className="flex space-x-4">
+              <h3 className="font-bold font-grotesk text-lg mb-4 text-white">Connect With Me</h3>
+              <div className="flex space-x-3" role="group" aria-label="Social media profiles">
                 <motion.a
-                  href="https://github.com/Aashish17405"
+                  href={portfolioProfile.socialLinks.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
+                  aria-label="Visit Ameer's GitHub profile (opens in new tab)"
+                  whileHover={{ scale: 1.15, y: -3 }}
                   whileTap={{ scale: 0.9 }}
-                  className="w-12 h-12 bg-gray-800 rounded-full hover:bg-blue-500/20 transition-colors flex items-center justify-center"
+                  className="w-12 h-12 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl hover:bg-blue-500/20 hover:border-blue-400/50 transition-all flex items-center justify-center shadow-sm"
                 >
-                  <Github className="h-5 w-5 text-white" />
+                  <Github className="h-5 w-5 text-white" aria-hidden="true" />
                 </motion.a>
                 <motion.a
-                  href="https://www.linkedin.com/in/jaini-aashish-62a202290/"
+                  href={portfolioProfile.socialLinks.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
+                  aria-label="Visit Ameer's LinkedIn profile (opens in new tab)"
+                  whileHover={{ scale: 1.15, y: -3 }}
                   whileTap={{ scale: 0.9 }}
-                  className="w-12 h-12 bg-gray-800 rounded-full hover:bg-blue-500/20 transition-colors flex items-center justify-center"
+                  className="w-12 h-12 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl hover:bg-blue-500/20 hover:border-blue-400/50 transition-all flex items-center justify-center shadow-sm"
                 >
-                  <LinkedinIcon className="h-5 w-5 text-white" />
+                  <LinkedinIcon className="h-5 w-5 text-white" aria-hidden="true" />
                 </motion.a>
                 <motion.a
-                  href="https://leetcode.com/u/aashish17405/"
+                  href={portfolioProfile.socialLinks.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
+                  aria-label="Visit Ameer's LeetCode profile (opens in new tab)"
+                  whileHover={{ scale: 1.15, y: -3 }}
                   whileTap={{ scale: 0.9 }}
-                  className="w-12 h-12 bg-gray-800 rounded-full hover:bg-blue-500/20 transition-colors flex items-center justify-center"
+                  className="w-12 h-12 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl hover:bg-blue-500/20 hover:border-blue-400/50 transition-all flex items-center justify-center shadow-sm"
                 >
-                  <SiLeetcode className="h-5 w-5 text-white" />
+                  <SiLeetcode className="h-5 w-5 text-white" aria-hidden="true" />
                 </motion.a>
               </div>
             </motion.div>
@@ -207,88 +213,92 @@ export default function ContactSection() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="md:col-span-2"
           >
-            <Card className="bg-gray-800/50 border-gray-700">
-              <CardContent className="p-6">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium">
-                        Your Name
-                      </label>
-                      <Input
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="Ashish Chanchlani"
-                        className="bg-gray-800/50 border-gray-700 focus:border-blue-500"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium">
-                        Your Email
-                      </label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="founder@nextbigthing.ai"
-                        className="bg-gray-800/50 border-gray-700 focus:border-blue-500"
-                        required
-                      />
-                    </div>
-                  </div>
+            <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl">
+              <form onSubmit={handleSubmit} className="space-y-6" aria-label="Send message form">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label htmlFor="subject" className="text-sm font-medium">
-                      Subject
+                    <label htmlFor="name" className="text-xs font-semibold uppercase tracking-wider text-gray-400 block">
+                      Your Name
                     </label>
                     <Input
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
+                      id="name"
+                      name="name"
+                      value={formData.name}
                       onChange={handleChange}
-                      placeholder="How can I help you?"
-                      className="bg-gray-800/50 border-gray-700 focus:border-blue-500"
+                      placeholder="Alex Mercer"
+                      className="bg-white/[0.04] backdrop-blur-md border-white/10 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 text-white rounded-xl py-3 text-sm placeholder:text-gray-500 transition-all"
                       required
+                      aria-required="true"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium">
-                      Message
+                    <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider text-gray-400 block">
+                      Your Email
                     </label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
+                    <Input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
                       onChange={handleChange}
-                      placeholder="Your message here..."
-                      className="bg-gray-800/50 border-gray-700 focus:border-blue-500 min-h-[150px]"
+                      placeholder="founder@nextbigthing.ai"
+                      className="bg-white/[0.04] backdrop-blur-md border-white/10 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 text-white rounded-xl py-3 text-sm placeholder:text-gray-500 transition-all"
                       required
+                      aria-required="true"
                     />
                   </div>
-                  <Button
-                    type="submit"
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-sm md:text-base py-2"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="mr-2 h-4 w-4" />
-                        Send Message
-                      </>
-                    )}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="subject" className="text-xs font-semibold uppercase tracking-wider text-gray-400 block">
+                    Subject
+                  </label>
+                  <Input
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    placeholder="How can I help you?"
+                    className="bg-white/[0.04] backdrop-blur-md border-white/10 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 text-white rounded-xl py-3 text-sm placeholder:text-gray-500 transition-all"
+                    required
+                    aria-required="true"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="message" className="text-xs font-semibold uppercase tracking-wider text-gray-400 block">
+                    Message
+                  </label>
+                  <Textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Tell me about your project, idea, or role..."
+                    className="bg-white/[0.04] backdrop-blur-md border-white/10 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 text-white rounded-xl p-4 text-sm placeholder:text-gray-500 min-h-[150px] transition-all"
+                    required
+                    aria-required="true"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-white font-semibold py-3.5 rounded-xl shadow-glow-sm hover:shadow-glow-md hover:scale-[1.01] transition-all text-sm sm:text-base"
+                  disabled={isSubmitting}
+                  aria-label="Send message"
+                  aria-busy={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="mr-2 h-4 w-4" aria-hidden="true" />
+                      Send Message
+                    </>
+                  )}
+                </Button>
+              </form>
+            </div>
           </motion.div>
         </div>
       </div>

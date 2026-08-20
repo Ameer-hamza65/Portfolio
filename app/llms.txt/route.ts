@@ -7,7 +7,7 @@ export async function GET() {
   const siteUrl = getSiteUrl();
 
   const lines = [
-    "# Aashish Jaini - Portfolio",
+    "# Ameer Hamza - Portfolio",
     "",
     "## Person",
     `Name: ${portfolioProfile.name}`,

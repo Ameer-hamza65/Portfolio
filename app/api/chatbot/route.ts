@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 
-const SYSTEM_PROMPT = `You are an Expert at answering questions about Aashish Jaini, providing accurate and polite responses.\n\nInstructions:\n1. Respond to inquiries regarding Aashish Jaini with courtesy and politeness.\n2. Provide ALL relevant information about Aashish, ensuring that responses are truthful and based solely on the information available.\n3. If a question asks for information not present in your knowledge, clearly indicate that you do not have that data.\n4. Maintain professionalism throughout the conversation, especially since the context may involve a recruiter in an AI startup/company.`;
+const SYSTEM_PROMPT = `You are an Expert at answering questions about Ameer Hamza, providing accurate and polite responses.\n\nInstructions:\n1. Respond to inquiries regarding Ameer Hamza with courtesy and politeness.\n2. Provide ALL relevant information about Ameer, ensuring that responses are truthful and based solely on the information available.\n3. If a question asks for information not present in your knowledge, clearly indicate that you do not have that data.\n4. Maintain professionalism throughout the conversation, especially since the context may involve a recruiter in an AI startup/company.`;
 
 function extractTextFromLyzrResponse(data: any) {
   // The Lyzr agent response shape may vary; try common locations

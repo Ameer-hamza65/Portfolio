@@ -11,7 +11,7 @@ const nunito = Fira_Code({
 
 export default function Typewriter() {
   const words = [
-    "Aashish Jaini",
+    "Ameer Hamza",
     "Problem Solver",
     "Code. Ship. Repeat.",
     "Tech Enthusiast",
@@ -44,11 +44,9 @@ export default function Typewriter() {
   }, [charIndex, isDeleting, wordIndex]);
 
   return (
-    <div className={`${styles.typewriter} ${nunito.className}`}>
-      <h1>
-        {text}
-        <span className={styles.cursor}>|</span>
-      </h1>
-    </div>
+    <span className={`${styles.typewriter} ${nunito.className}`}>
+      <span>{text}</span>
+      <span className={styles.cursor} aria-hidden="true">|</span>
+    </span>
   );
 }

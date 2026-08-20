@@ -3,7 +3,7 @@
 // import { useState, useEffect, useRef, useCallback } from "react";
 
 // export default function TextScramble({
-//   text = "Aashish Jaini",
+//   text = "Ameer Hamza",
 //   speed = 30,
 //   triggerOnce = true,
 //   className = "",
@@ -170,5 +170,9 @@ export default function TextScrambleLoop({
     return () => observer.disconnect();
   }, [text, delay, hasAnimated]);
 
-  return <span ref={elRef} className={className}></span>;
+  return (
+    <span ref={elRef} className={className} aria-label={text}>
+      {text}
+    </span>
+  );
 }
