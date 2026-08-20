@@ -28,7 +28,7 @@ export const portfolioProfile = {
     "I build production-grade AI systems - from RAG pipelines and fine-tuned LLMs to autonomous agents and end-to-end workflow automation. 🚀",
   email: "ameerhmza547@gmail.com",
   phone: "+92-305-5993795",
-  location: "Pakistan",
+  location: "Islamabad, Pakistan",
   socialLinks: {
     github: "https://github.com/Ameer-hamza65",
     linkedin: "https://www.linkedin.com/in/ameer-hamza-710183272/",

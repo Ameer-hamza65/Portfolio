@@ -104,14 +104,14 @@ export default function ContactSection() {
     {
       icon: <Phone className="h-5 w-5" />,
       title: "Phone",
-      value: "+91 9381150341",
-      link: "tel:+919381150341",
+      value: portfolioProfile.phone,
+      link: `tel:${portfolioProfile.phone.replace(/[^0-9+]/g, "")}`,
     },
     {
       icon: <MapPin className="h-5 w-5" />,
       title: "Location",
-      value: "Hyderabad, Telangana, India",
-      link: "https://www.google.com/maps?q=Hyderabad,+Telangana,+India",
+      value: portfolioProfile.location,
+      link: `https://www.google.com/maps?q=${encodeURIComponent(portfolioProfile.location)}`,
     },
   ];
 

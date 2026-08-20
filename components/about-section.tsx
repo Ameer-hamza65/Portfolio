@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Mail, MapPin, GraduationCap } from "lucide-react";
 import TextScrambleLoop from "./ui/text-scramble-effect";
+import { portfolioProfile } from "@/lib/portfolio-data";
 
 export default function AboutSection() {
   const fadeIn = {
@@ -19,26 +20,7 @@ export default function AboutSection() {
     }),
   };
 
-  const educationData = [
-    {
-      degree: "B.Tech Computer Science and Engineering",
-      institution: "Keshav Memorial Institute Of Technology",
-      period: "Nov 2022 - Feb 2026",
-      grade: "CGPA: 8.5/10.0",
-    },
-    {
-      degree: "Intermediate Education",
-      institution: "Keshav Smarak Junior College",
-      period: "2020 - 2022",
-      grade: "Marks: 977/1000",
-    },
-    {
-      degree: "Secondary Schooling",
-      institution: "Gowtham Model School",
-      period: "2020",
-      grade: "CGPA: 10.0/10.0",
-    },
-  ];
+
 
   return (
     <section id="about" aria-labelledby="about-heading" className="relative py-24 bg-gray-950">
@@ -99,7 +81,7 @@ export default function AboutSection() {
                       <div>
                         <span className="text-xs uppercase tracking-wider text-gray-400 block font-medium">Location</span>
                         <p className="text-white text-sm sm:text-base font-medium">
-                          Hyderabad, Telangana, India
+                          {portfolioProfile.location}
                         </p>
                       </div>
                     </div>
@@ -111,7 +93,7 @@ export default function AboutSection() {
                       <div>
                         <span className="text-xs uppercase tracking-wider text-gray-400 block font-medium">Education</span>
                         <p className="text-white text-sm sm:text-base font-medium">
-                          B.Tech in Computer Science
+                          {portfolioProfile.education[0]?.degree}
                         </p>
                       </div>
                     </div>
@@ -158,7 +140,7 @@ export default function AboutSection() {
               <h3 className="section-subtitle font-grotesk text-2xl">Education</h3>
 
               <div className="space-y-4">
-                {educationData.map((edu, index) => (
+                {portfolioProfile.education.map((edu, index) => (
                   <motion.div
                     key={index}
                     custom={index}

@@ -14,7 +14,7 @@ interface ProjectComponentProps {
   gradient_from?: string;
   gradient_to?: string;
   gradient_via?: string;
-  githubUrl: string;
+  githubUrl?: string;
 }
 
 const PortfolioComponent: React.FC<ProjectComponentProps> = ({
