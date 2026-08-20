@@ -130,7 +130,7 @@ export default function ExperienceSection() {
                           {experience.period}
                         </Badge>
 
-                        {experience.experienceCertificate && (
+                        {(experience as any).experienceCertificate && (
                           <Dialog
                             onOpenChange={(open) => {
                               if (open) setIsLoading(true);
