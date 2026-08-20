@@ -166,7 +166,7 @@ export default function ExperienceSection() {
                                   </div>
                                 )}
                                 <iframe
-                                  src={`${experience.experienceCertificate}#toolbar=0`}
+                                  src={`${(experience as any).experienceCertificate}#toolbar=0`}
                                   className="w-full h-[60vh] rounded-xl"
                                   title={`Internship certificate for ${experience.title}`}
                                   onLoad={() => setIsLoading(false)}
@@ -176,7 +176,7 @@ export default function ExperienceSection() {
                               <DialogFooter className="mt-0 flex justify-between items-center">
                                 <div className="flex gap-2">
                                   <a
-                                    href={experience.experienceCertificate}
+                                    href={(experience as any).experienceCertificate}
                                     download
                                     target="_blank"
                                     rel="noopener noreferrer"
