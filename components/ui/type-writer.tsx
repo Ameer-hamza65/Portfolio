@@ -11,10 +11,10 @@ const nunito = Fira_Code({
 
 export default function Typewriter() {
   const words = [
-    "Ameer Hamza",
+    "Software Engineer",
+    "AI Automation Engineer",
     "Problem Solver",
     "Code. Ship. Repeat.",
-    "Tech Enthusiast",
   ];
   const [text, setText] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
